@@ -2,7 +2,7 @@
 title: 'Deleting Eight Libraries'
 description: 'A 3D rendering engine shipped in our property app for years. Nothing used it. Here is what removing it and seven others actually involved.'
 publishedAt: 2026-12-03
-draft: true
+draft: false
 tags: ['android', 'dependencies', 'refactoring']
 ---
 
