@@ -12,14 +12,25 @@ import { formatFullDate, toISODate } from '@/utils/dates';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  posts.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      newerPost:
+        index > 0 ? { id: posts[index - 1]!.id, title: posts[index - 1]!.data.title } : null,
+      olderPost:
+        index < posts.length - 1
+          ? { id: posts[index + 1]!.id, title: posts[index + 1]!.data.title }
+          : null,
+    },
   }));
 }
 
-type Props = { post: CollectionEntry<'blog'> };
-const { post } = Astro.props;
+type PostLink = { id: string; title: string } | null;
+type Props = { post: CollectionEntry<'blog'>; newerPost: PostLink; olderPost: PostLink };
+const { post, newerPost, olderPost } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
 
@@ -67,6 +78,25 @@ const ogPreview = ogSource
       <div class="prose">
         <Content />
       </div>
+
+      <nav class="post-navigation" aria-label="More blog posts">
+        {
+          newerPost && (
+            <a class="post-link newer" href={`/blog/${newerPost.id}/`}>
+              <span class="direction">Newer post</span>
+              <span class="link-title">{newerPost.title}</span>
+            </a>
+          )
+        }
+        {
+          olderPost && (
+            <a class="post-link older" href={`/blog/${olderPost.id}/`}>
+              <span class="direction">Older post</span>
+              <span class="link-title">{olderPost.title}</span>
+            </a>
+          )
+        }
+      </nav>
     </article>
   </Container>
 </PageLayout>
@@ -172,6 +202,63 @@ const ogPreview = ogSource
     color: var(--color-text-muted);
   }
 
+  .post-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post-link {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    transition:
+      border-color var(--motion-fast),
+      background-color var(--motion-fast);
+  }
+
+  .post-link:hover,
+  .post-link:focus-visible {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-2);
+  }
+
+  .post-link:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .direction {
+    color: var(--color-text-subtle);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .link-title {
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+  }
+
+  .post-link:hover .link-title {
+    color: var(--color-accent);
+  }
+
+  .older {
+    grid-column: 2;
+  }
+
   @media (max-width: 640px) {
     .post-header h1 {
       font-size: var(--fs-2xl);
@@ -179,6 +266,20 @@ const ogPreview = ogSource
 
     .prose {
       font-size: var(--fs-base);
+    }
+
+    .post-navigation {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .older {
+      grid-column: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-link {
+      transition: none;
     }
   }
 </style>

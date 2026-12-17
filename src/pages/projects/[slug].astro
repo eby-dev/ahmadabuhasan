@@ -11,14 +11,29 @@ import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
-  return entries.map((entry) => ({
+  entries.sort((a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity));
+
+  return entries.map((entry, index) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: {
+      entry,
+      previousProject:
+        index > 0 ? { id: entries[index - 1]!.id, title: entries[index - 1]!.data.title } : null,
+      nextProject:
+        index < entries.length - 1
+          ? { id: entries[index + 1]!.id, title: entries[index + 1]!.data.title }
+          : null,
+    },
   }));
 }
 
-type Props = { entry: CollectionEntry<'projects'> };
-const { entry } = Astro.props;
+type ProjectLink = { id: string; title: string } | null;
+type Props = {
+  entry: CollectionEntry<'projects'>;
+  previousProject: ProjectLink;
+  nextProject: ProjectLink;
+};
+const { entry, previousProject, nextProject } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
@@ -201,6 +216,25 @@ const ogPreview = await getImage({
         )
       }
     </div>
+
+    <nav class="project-navigation" aria-label="More projects">
+      {
+        previousProject && (
+          <a class="project-link previous" href={`/projects/${previousProject.id}/`}>
+            <span class="direction">Previous project</span>
+            <span class="link-title">{previousProject.title}</span>
+          </a>
+        )
+      }
+      {
+        nextProject && (
+          <a class="project-link next" href={`/projects/${nextProject.id}/`}>
+            <span class="direction">Next project</span>
+            <span class="link-title">{nextProject.title}</span>
+          </a>
+        )
+      }
+    </nav>
   </Container>
 </PageLayout>
 
@@ -429,6 +463,56 @@ const ogPreview = await getImage({
     margin-bottom: 0;
   }
 
+  .project-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+  }
+
+  .project-link {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--motion-fast),
+      background-color var(--motion-fast);
+  }
+
+  .project-link:hover,
+  .project-link:focus-visible {
+    background-color: var(--color-surface-2);
+    border-color: var(--color-border-strong);
+  }
+
+  .project-link:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .direction {
+    color: var(--color-text-subtle);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .link-title {
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+
+  .project-link:hover .link-title {
+    color: var(--color-accent);
+  }
+
   @media (max-width: 900px) {
     .head {
       padding: var(--space-8);
@@ -473,6 +557,11 @@ const ogPreview = await getImage({
     .head-actions {
       width: 100%;
     }
+
+    .project-navigation {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: var(--space-8);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -483,6 +572,12 @@ const ogPreview = await getImage({
 
     .cover-wrap:hover .cover {
       transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-link {
+      transition: none;
     }
   }
 </style>
