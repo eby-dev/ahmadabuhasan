@@ -47,8 +47,24 @@ posts.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
                 <time datetime={toISODate(post.data.publishedAt)} class="date">
                   {formatFullDate(post.data.publishedAt)}
                 </time>
-                <h2 class="title">{post.data.title}</h2>
-                <p class="desc">{post.data.description}</p>
+                <div class="copy">
+                  <h2 class="title">{post.data.title}</h2>
+                  <p class="desc">{post.data.description}</p>
+                </div>
+                <svg
+                  class="arrow"
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10h11M10 5l5 5-5 5" />
+                </svg>
               </a>
             </li>
           ))}
@@ -67,26 +83,50 @@ posts.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
   .list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
-  .link {
-    display: block;
-    color: inherit;
+  .item {
+    border-top: 1px solid var(--color-border);
   }
 
-  .link:hover .title {
-    color: var(--color-accent);
+  .item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .link {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-6);
+    padding: var(--space-5) var(--space-2);
+    color: inherit;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--motion-fast);
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    background-color: var(--color-surface-2);
+  }
+
+  .link:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
   }
 
   .date {
     display: block;
+    padding-top: 0.3em;
     font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
-    margin-bottom: var(--space-2);
+  }
+
+  .copy {
+    min-width: 0;
   }
 
   .title {
@@ -95,8 +135,61 @@ posts.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
     transition: color var(--motion-fast);
   }
 
+  .link:hover .title,
+  .link:focus-visible .title {
+    color: var(--color-accent);
+  }
+
   .desc {
     color: var(--color-text-muted);
+    line-height: var(--lh-normal);
     margin: 0;
+  }
+
+  .arrow {
+    margin-top: 0.3em;
+    color: var(--color-text-subtle);
+    transition:
+      color var(--motion-fast),
+      transform var(--motion-fast);
+  }
+
+  .link:hover .arrow,
+  .link:focus-visible .arrow {
+    color: var(--color-accent);
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 640px) {
+    .link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'date arrow'
+        'copy arrow';
+      gap: var(--space-2) var(--space-4);
+      padding-block: var(--space-4);
+    }
+
+    .date {
+      grid-area: date;
+      padding-top: 0;
+    }
+
+    .copy {
+      grid-area: copy;
+    }
+
+    .arrow {
+      grid-area: arrow;
+      align-self: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link,
+    .title,
+    .arrow {
+      transition: none;
+    }
   }
 </style>

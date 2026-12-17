@@ -120,6 +120,7 @@ const heroProject = projects
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
   .intro {
@@ -218,7 +219,16 @@ const heroProject = projects
     border-radius: var(--radius-lg);
     background-color: var(--color-surface-2);
     overflow: hidden;
-    transform: rotate(-5deg);
+    transform: rotate(-3deg);
+    box-shadow: var(--shadow-lg);
+    transition:
+      transform var(--motion-base),
+      box-shadow var(--motion-base);
+  }
+
+  .hero-grid:hover .device {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: var(--shadow-lg);
   }
 
   .device :global(img) {
@@ -332,6 +342,11 @@ const heroProject = projects
 
   @media (prefers-reduced-motion: reduce) {
     .device {
+      transition: none;
+    }
+
+    .device,
+    .hero-grid:hover .device {
       transform: none;
     }
   }

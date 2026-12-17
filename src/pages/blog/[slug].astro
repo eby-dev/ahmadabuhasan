@@ -74,6 +74,8 @@ const ogPreview = ogSource
 <style>
   .post-header {
     margin-bottom: var(--space-10);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .breadcrumb {
@@ -89,6 +91,8 @@ const ogPreview = ogSource
   .post-header h1 {
     margin: 0 0 var(--space-3);
     font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
+    max-width: 22ch;
   }
 
   .date {
@@ -118,6 +122,16 @@ const ogPreview = ogSource
     margin-bottom: var(--space-2);
   }
 
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.35em;
+    margin-block: var(--space-4);
+  }
+
+  .prose :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
   .prose :global(code) {
     font-family: var(--font-mono);
     font-size: 0.9em;
@@ -132,6 +146,7 @@ const ogPreview = ogSource
     border-radius: var(--radius-md);
     overflow-x: auto;
     font-size: var(--fs-sm);
+    border: 1px solid var(--color-border);
   }
 
   .prose :global(pre code) {
@@ -143,5 +158,27 @@ const ogPreview = ogSource
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .prose :global(a:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .prose :global(blockquote) {
+    margin: var(--space-6) 0;
+    padding: var(--space-2) 0 var(--space-2) var(--space-5);
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .post-header h1 {
+      font-size: var(--fs-2xl);
+    }
+
+    .prose {
+      font-size: var(--fs-base);
+    }
   }
 </style>

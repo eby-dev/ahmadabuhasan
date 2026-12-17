@@ -81,6 +81,11 @@ const target = external ? '_blank' : undefined;
     pointer-events: none;
   }
 
+  .btn:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
   .btn:active:not(:disabled) {
     transform: translateY(1px);
   }

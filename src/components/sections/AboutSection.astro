@@ -33,7 +33,7 @@ const { variant = 'full', showTitle = true, titleLevel = 2 } = Astro.props;
       )
     }
 
-    <div class="prose">
+    <div class:list={['prose', variant === 'short' && 'short-prose']}>
       {
         variant === 'short' ? (
           <p>
@@ -120,6 +120,17 @@ const { variant = 'full', showTitle = true, titleLevel = 2 } = Astro.props;
     line-height: var(--lh-normal);
     /* Keeps lines readable when the inline variant uses the full container. */
     max-width: 68ch;
+  }
+
+  .short-prose {
+    max-width: none;
+    gap: var(--space-3);
+  }
+
+  .short-prose p {
+    text-align: justify;
+    text-align-last: start;
+    hyphens: none;
   }
 
   .prose strong {

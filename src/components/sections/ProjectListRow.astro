@@ -91,6 +91,11 @@ const TitleTag = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
     color: inherit;
   }
 
+  .row-link:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: -2px;
+  }
+
   .thumb {
     display: flex;
     align-items: center;
@@ -102,6 +107,9 @@ const TitleTag = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
     background-color: var(--color-surface-2);
     color: var(--color-text-subtle);
     overflow: hidden;
+    transition:
+      border-color var(--motion-fast),
+      transform var(--motion-fast);
   }
 
   .thumb :global(img) {
@@ -151,6 +159,12 @@ const TitleTag = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 
   .row-link:hover .chevron {
     color: var(--color-accent);
+    transform: translateX(2px);
+  }
+
+  .row-link:hover .thumb {
+    border-color: var(--color-border-strong);
+    transform: translateY(-1px);
   }
 
   /* Tablet: fold the meta column under the title, drop the chevron. */
@@ -191,6 +205,13 @@ const TitleTag = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 
     .chevron {
       display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb,
+    .chevron {
+      transition: none;
     }
   }
 </style>

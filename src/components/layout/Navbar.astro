@@ -169,6 +169,8 @@ const items: readonly NavItem[] = showBlog
 
   .nav-link.is-active {
     color: var(--color-text);
+    background-color: var(--color-surface-2);
+    box-shadow: inset 0 -2px 0 var(--color-accent);
   }
 
   .header-tools {
@@ -191,6 +193,14 @@ const items: readonly NavItem[] = showBlog
   .menu-toggle:focus-visible {
     color: var(--color-text);
     background-color: var(--color-surface-2);
+  }
+
+  .menu-toggle:focus-visible,
+  .nav-link:focus-visible,
+  .mobile-link:focus-visible,
+  .brand:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
   }
 
   .mobile-menu {
@@ -224,6 +234,10 @@ const items: readonly NavItem[] = showBlog
   .mobile-link:focus-visible,
   .mobile-link.is-active {
     background-color: var(--color-surface-2);
+  }
+
+  .mobile-link.is-active {
+    box-shadow: inset 3px 0 0 var(--color-accent);
   }
 
   @media (max-width: 768px) {

@@ -77,4 +77,14 @@ const classes = [
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
+
+  .interactive:focus-within {
+    border-color: var(--color-border-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interactive {
+      transition: none;
+    }
+  }
 </style>

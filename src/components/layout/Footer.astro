@@ -49,6 +49,12 @@ const year = new Date().getFullYear();
    */
   .copyright a {
     color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition:
+      color var(--motion-fast),
+      text-decoration-color var(--motion-fast);
   }
 
   .copyright a::before {
@@ -59,6 +65,7 @@ const year = new Date().getFullYear();
   .copyright a:hover,
   .copyright a:focus-visible {
     color: var(--color-text);
+    text-decoration-color: var(--color-accent);
   }
 
   @media (max-width: 640px) {

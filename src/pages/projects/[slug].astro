@@ -232,6 +232,7 @@ const ogPreview = await getImage({
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
   .head-body {
@@ -299,6 +300,17 @@ const ogPreview = await getImage({
     border-radius: var(--radius-lg);
     background-color: var(--color-surface-2);
     overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition:
+      border-color var(--motion-fast),
+      transform var(--motion-base),
+      box-shadow var(--motion-base);
+  }
+
+  .cover-wrap:hover .cover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
   }
 
   .cover :global(img) {
@@ -325,6 +337,11 @@ const ogPreview = await getImage({
     gap: var(--space-1);
     padding: var(--space-4) var(--space-5);
     background-color: var(--color-surface);
+    transition: background-color var(--motion-fast);
+  }
+
+  .fact:hover {
+    background-color: var(--color-surface-2);
   }
 
   .fact dt {
@@ -455,6 +472,17 @@ const ogPreview = await getImage({
 
     .head-actions {
       width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover,
+    .fact {
+      transition: none;
+    }
+
+    .cover-wrap:hover .cover {
+      transform: none;
     }
   }
 </style>
