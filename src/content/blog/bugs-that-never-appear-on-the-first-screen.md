@@ -2,7 +2,7 @@
 title: 'Bugs That Never Appear on the First Screen'
 description: 'Two list bugs that testing does not find, because both need you to scroll before they exist.'
 publishedAt: 2026-12-17
-draft: true
+draft: false
 tags: ['android', 'recyclerview', 'performance']
 ---
 
