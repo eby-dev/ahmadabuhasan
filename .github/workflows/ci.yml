@@ -15,6 +15,9 @@ permissions:
 
 jobs:
   build:
+    # Dependabot PRs still run CI before merge. Skip the redundant push run
+    # after a merge commit from a Dependabot branch.
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'from eby-dev/dependabot/') }}
     name: Build & check
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -47,6 +50,7 @@ jobs:
           retention-days: 3
 
   a11y:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'from eby-dev/dependabot/') }}
     name: Accessibility (axe)
     runs-on: ubuntu-24.04
     needs: build
@@ -87,7 +91,7 @@ jobs:
     needs: [build, a11y]
     # Push to main only: a pull request has not been deployed, so announcing
     # its URLs would point crawlers at whatever is currently live instead.
-    if: github.event_name == 'push'
+    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, 'from eby-dev/dependabot/') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
