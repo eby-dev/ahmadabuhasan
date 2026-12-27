@@ -1,6 +1,6 @@
 ---
 title: 'Bugs That Never Appear on the First Screen'
-description: 'Two list bugs that testing does not find, because both need you to scroll before they exist.'
+description: 'Two list bugs stayed hidden until scrolling: recycled rows showed stale photos, while a compatibility layer repeated parsing on the main thread.'
 publishedAt: 2026-12-17
 draft: false
 tags: ['android', 'recyclerview', 'performance']
